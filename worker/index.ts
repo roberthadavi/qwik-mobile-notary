@@ -83,6 +83,11 @@ export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
     if (url.pathname === '/api/contact') return handleContact(req, env);
+    // Google Search Console ownership file (URL-prefix property, added 2026-12-07).
+    // Served straight from the Worker so the assets layer's .html redirect never touches it. Do not remove.
+    if (url.pathname === '/googleaaeabb9ca90c2d33.html') {
+      return new Response('google-site-verification: googleaaeabb9ca90c2d33.html', { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+    }
     // www → apex, http → https (only on the real domain; leave the workers.dev preview alone)
     if (url.hostname === `www.${CANONICAL_HOST}` || (url.hostname === CANONICAL_HOST && url.protocol === 'http:')) {
       url.hostname = CANONICAL_HOST; url.protocol = 'https:';
