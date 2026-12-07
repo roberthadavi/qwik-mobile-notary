@@ -19,7 +19,7 @@ export const SITE = {
   } as L,
   openingHoursSpec: ['Mo-Su 00:00-23:59'],
   /** Google Analytics 4 measurement ID (G-XXXXXXXXXX). Empty = no analytics tag is rendered. Only fires on the live domain. */
-  ga4Id: 'G-TNCNFXBRM9', // property "QWIK Mobile Notary - mobilepublicnotaryelpaso.com" in the Traffic Ticket Lawyers Analytics account (david@trafficfirm.org)
+  ga4Id: 'G-TNCNFXBRM9', // property "QWIK Mobile Notary - mobilepublicnotaryelpaso.com" in the Traffic Ticket Lawyers Analytics account
   /** Google Business Profile — shown in the reviews band. Update count/asOf when it moves a lot; the page says "200+", not the exact number. */
   google: {
     profileUrl: 'https://www.google.com/maps?cid=6413586648781844508',
