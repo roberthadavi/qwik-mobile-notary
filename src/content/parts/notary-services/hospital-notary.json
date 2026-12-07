@@ -156,7 +156,7 @@
   ],
   "related": ["medical-power-of-attorney", "power-of-attorney", "will-signing", "transfer-on-death-deed"],
   "outbound": [
-    { "label": { "en": "Texas HHS advance directive forms (free)", "es": "Formularios gratuitos de directivas anticipadas de Texas HHS" }, "url": "https://www.hhs.texas.gov/laws-regulations/forms/advance-directives" },
+    { "label": { "en": "Texas HHS advance directive forms (free)", "es": "Formularios gratuitos de directivas anticipadas de Texas HHS" }, "url": "https://fhb.hhs.texas.gov/forms/advance-directives" },
     { "label": { "en": "Tex. Health & Safety Code ch. 166 — Advance Directives Act", "es": "Texas Health and Safety Code, capítulo 166 — directivas anticipadas" }, "url": "https://statutes.capitol.texas.gov/Docs/HS/htm/HS.166.htm" },
     { "label": { "en": "Tex. Gov't Code ch. 406 — notary law, fees and signature by mark", "es": "Texas Government Code, capítulo 406 — ley, tarifas y firma con una marca" }, "url": "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.406.htm" }
   ]

@@ -11,13 +11,24 @@ export const SITE = {
   phoneE164: '+1-915-302-0902',
   email: 'qwikmobilenotary@gmail.com',
   address: { street: '11860 Vista Del Sol #220', city: 'El Paso', state: 'TX', zip: '79936' },
-  geo: { lat: 31.7405, lng: -106.3183 },
-  // Hours are by appointment; confirm exact windows with the notary before launch.
+  geo: { lat: 31.7453, lng: -106.2880 }, // 11860 Vista Del Sol (corrected 2026-12-07; was 1.8 mi west)
+  // Hours confirmed by David 2026-12-07: open 24 hours, 7 days — same as the Google Business Profile. Keep the two in step.
   hours: {
-    en: 'By appointment, 7 days a week · evenings & weekends',
-    es: 'Con cita, los 7 días · tardes y fines de semana',
+    en: 'Open 24 hours, 7 days a week · by appointment',
+    es: 'Abierto las 24 horas, los 7 días · con cita',
   } as L,
-  openingHoursSpec: ['Mo-Su 08:00-20:00'],
+  openingHoursSpec: ['Mo-Su 00:00-23:59'],
+  /** Google Analytics 4 measurement ID (G-XXXXXXXXXX). Empty = no analytics tag is rendered. Only fires on the live domain. */
+  ga4Id: 'G-TNCNFXBRM9', // property "QWIK Mobile Notary - mobilepublicnotaryelpaso.com" in the Traffic Ticket Lawyers Analytics account (david@trafficfirm.org)
+  /** Google Business Profile — shown in the reviews band. Update count/asOf when it moves a lot; the page says "200+", not the exact number. */
+  google: {
+    profileUrl: 'https://www.google.com/maps?cid=6413586648781844508',
+    rating: '4.9',
+    reviewsFloor: '200+',
+    asOf: '2026-12-07', // 208 reviews, 4.9 stars
+  },
+  /** Bump when site-wide content changes — feeds <lastmod> in the sitemap. */
+  lastUpdated: '2026-12-07',
   /** Notary identity for About / Person schema. Leave name empty until confirmed — templates hide it when blank. */
   notary: {
     name: '',            // full name as commissioned — turns on Person schema on /about/ when set
@@ -74,6 +85,14 @@ export const PRICING = [
 ];
 
 export const UI: Record<string, Record<Lang, string>> = {
+  reviewsLine: { en: 'stars from {n} Google reviews', es: 'estrellas en {n} reseñas de Google' },
+  reviewsCta: { en: 'Read the reviews on Google', es: 'Lea las reseñas en Google' },
+  reviewsHeading: { en: 'El Paso families, title companies and attorneys rate us', es: 'Familias, compañías de título y abogados de El Paso nos califican con' },
+  apostilleBandEyebrow: { en: 'Our most requested service', es: 'Nuestro servicio más solicitado' },
+  apostilleBandHeading: { en: 'Apostille services in El Paso', es: 'Servicios de apostilla en El Paso' },
+  apostilleBandBody: { en: 'We pick up your document, notarize it when it needs it, file it with the Texas Secretary of State and bring the apostille back — for Mexico or any other country. Choose your document:', es: 'Recogemos su documento, lo notarizamos cuando hace falta, lo tramitamos ante la Secretaría de Estado de Texas y le devolvemos la apostilla — para México o cualquier otro país. Elija su documento:' },
+  apostilleAll: { en: 'Apostille services in El Paso', es: 'Servicios de apostilla en El Paso' },
+  heroAlt: { en: 'El Paso, Texas seen from the Franklin Mountains', es: 'El Paso, Texas visto desde las Montañas Franklin' },
   openToday: { en: 'Same-day appointments', es: 'Citas el mismo día' },
   serving: { en: 'Serving all of El Paso County, Texas', es: 'Servimos a todo el Condado de El Paso, Texas' },
   services: { en: 'Services', es: 'Servicios' },

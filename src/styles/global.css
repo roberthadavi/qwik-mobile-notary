@@ -342,3 +342,9 @@ p { margin: 0 0 1em; }
 .facts .btn-outline-ink:hover { background: rgba(255,255,255,.06); }
 .facts p { font-size: .92rem; color: oklch(85% .01 255); margin: 0 0 .5rem; }
 .facts .fine a { color: var(--gold-bright); }
+
+/* Reviews strip (Google rating + count) */
+.reviews-band { background: var(--white); border-bottom: 1px solid var(--line); font-size: .95rem; }
+.reviews-band .container { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; justify-content: center; padding-top: .8rem; padding-bottom: .8rem; text-align: center; }
+.reviews-band .stars { color: var(--gold-bright); letter-spacing: .12em; font-size: 1.05rem; }
+.reviews-band a { font-weight: 600; }

@@ -1,0 +1,15 @@
+---
+// One-line proof strip: Google rating + review count, linking to the profile. No review schema on purpose
+// (Google does not show stars for a business marking up reviews of itself).
+import type { Lang } from '../data/catalog';
+import { SITE, t } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<section class="reviews-band" aria-label={t('reviewsHeading', lang)}>
+  <div class="container">
+    <span class="stars" aria-hidden="true">★★★★★</span>
+    <span><strong>{SITE.google.rating}</strong> {t('reviewsLine', lang).replace('{n}', SITE.google.reviewsFloor)}</span>
+    <a href={SITE.google.profileUrl} target="_blank" rel="noopener">{t('reviewsCta', lang)} →</a>
+  </div>
+</section>

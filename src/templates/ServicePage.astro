@@ -38,7 +38,7 @@ const h1b = words.slice(cut).join(' ');
 ---
 <Base lang={lang} title={c.title[lang]} description={c.metaDescription[lang]} path={path} altPath={servicePath(service, alt)} jsonLd={[crumbs, faqLd, svcLd]}>
   <section class="hero hero-inner on-dark">
-    <div class="hero-bg"><img src="/images/franklin-mountains-el-paso.webp" alt="" width="1200" height="1500" /></div>
+    <div class="hero-bg"><img src="/images/franklin-mountains-el-paso.webp" alt={t('heroAlt', lang)} width="1200" height="1500" /></div>
     <div class="container">
       <div class="hero-copy">
         <nav class="crumbs" aria-label={t('breadcrumbAria', lang)}><ol><li><a href={PATHS.home[lang]}>{t('home', lang)}</a></li><li><a href={hubPath(hub, lang)}>{hub.name[lang]}</a></li><li aria-current="page">{service.name[lang]}</li></ol></nav>
@@ -92,7 +92,10 @@ const h1b = words.slice(cut).join(' ');
         </div>
         <div class="aside-box">
           <h3>{t('relatedServices', lang)}</h3>
-          <ul>{related.map((r) => <li><a href={servicePath(r, lang)}>{r.name[lang]} →</a></li>)}</ul>
+          <ul>
+            {hub.id === 'apostille' && <li><a href={hubPath(hub, lang)}><strong>{t('apostilleAll', lang)}</strong> →</a></li>}
+            {related.map((r) => <li><a href={servicePath(r, lang)}>{r.name[lang]} →</a></li>)}
+          </ul>
         </div>
         {siblings.length > 0 && <div class="aside-box">
           <h3>{hub.name[lang]}</h3>

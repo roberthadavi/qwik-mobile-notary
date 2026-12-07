@@ -16,7 +16,7 @@ export const HOME = {
   quote: { en: 'Most notarizations take fifteen minutes. The hard part is getting everyone in the same room — so we bring the room to you.', es: 'La mayoría de las notarizaciones toman quince minutos. Lo difícil es reunir a todos en el mismo lugar — así que nosotros llevamos el lugar a usted.' },
   stats: [
     { b: '30+', s: { en: 'Notary services', es: 'Servicios de notarización' } },
-    { b: '7', s: { en: 'Days a week, by appointment', es: 'Días a la semana, con cita' } },
+    { b: '24/7', s: { en: 'Open day and night, by appointment', es: 'De día y de noche, con cita' } },
     { b: '15 min', s: { en: 'Typical notarization', es: 'Notarización típica' } },
     { b: 'EN/ES', s: { en: 'Fully bilingual', es: 'Totalmente bilingüe' } },
   ],
@@ -201,12 +201,12 @@ export const PRIVACY = {
     en: [
       'QWIK Mobile Notary Public respects your privacy. This website collects only the information you choose to send through the contact form, by text or by email: your name, phone number, email address and a description of what you need notarized. That information is used solely to schedule and confirm your appointment and is transmitted to us by email. It is not sold, rented or shared with third parties for marketing.',
       'Texas law requires a notary to keep a record book of each notarial act — the date, the type of act, the signer’s name and how the signer was identified — and, for online notarizations, an audio-video recording retained for at least five years. Those records are kept as the Texas Government Code requires and are not used for marketing.',
-      'This site does not use advertising cookies. Standard server logs may record your IP address, browser type and the pages you visit for security and performance. Embedded third-party services, such as Google Fonts or a map, may set their own cookies under their own policies. To request deletion of information you sent through this website, email qwikmobilenotary@gmail.com.',
+      'This site does not use advertising cookies. We use Google Analytics to count visits and taps on the call, text and form buttons; it sets its own cookies and receives your IP address and browser details under Google’s privacy policy. Standard server logs may record your IP address, browser type and the pages you visit for security and performance. Embedded third-party services, such as Google Fonts or a map, may set their own cookies under their own policies. To request deletion of information you sent through this website, email qwikmobilenotary@gmail.com.',
     ],
     es: [
       'QWIK Mobile Notary Public respeta su privacidad. Este sitio web recopila únicamente la información que usted decide enviar a través del formulario de contacto, por texto o por correo electrónico: su nombre, número de teléfono, correo electrónico y una descripción de lo que necesita notarizar. Esa información se usa solo para programar y confirmar su cita y se nos transmite por correo electrónico. No se vende, alquila ni comparte con terceros para fines de mercadeo.',
       'La ley de Texas exige que un Notary Public lleve un libro de registro de cada acto notarial — la fecha, el tipo de acto, el nombre del firmante y cómo se identificó — y, para las notarizaciones en línea, una grabación de audio y video conservada por lo menos cinco años. Esos registros se conservan como lo exige el Código de Gobierno de Texas y no se usan para mercadeo.',
-      'Este sitio no usa cookies publicitarias. Los registros estándar del servidor pueden guardar su dirección IP, tipo de navegador y las páginas que visita por seguridad y rendimiento. Los servicios de terceros integrados, como Google Fonts o un mapa, pueden establecer sus propias cookies bajo sus propias políticas. Para solicitar la eliminación de la información que envió a través de este sitio, escriba a qwikmobilenotary@gmail.com.',
+      'Este sitio no usa cookies publicitarias. Usamos Google Analytics para contar las visitas y los toques en los botones de llamada, texto y formulario; establece sus propias cookies y recibe su dirección IP y datos del navegador bajo la política de privacidad de Google. Los registros estándar del servidor pueden guardar su dirección IP, tipo de navegador y las páginas que visita por seguridad y rendimiento. Los servicios de terceros integrados, como Google Fonts o un mapa, pueden establecer sus propias cookies bajo sus propias políticas. Para solicitar la eliminación de la información que envió a través de este sitio, escriba a qwikmobilenotary@gmail.com.',
     ],
   },
 };

@@ -36,8 +36,8 @@ const org: Record<string, unknown> = {
   logo: `${SITE.url}/images/og-qwik-mobile-notary.jpg`,
   priceRange: '$',
   description: lang === 'en'
-    ? 'Mobile notary public, loan signing agent and apostille service serving all of El Paso County, Texas. Same-day appointments, evenings and weekends, English and Spanish. Remote online notarization available.'
-    : 'Notary Public móvil, agente de firma de préstamos y servicio de apostilla para todo el Condado de El Paso, Texas. Citas el mismo día, tardes y fines de semana, en español e inglés. Notarización en línea disponible.',
+    ? 'Mobile notary public, loan signing agent and apostille service serving all of El Paso County, Texas. Open 24 hours, 7 days a week by appointment, same-day visits, English and Spanish. Remote online notarization available.'
+    : 'Notary Public móvil, agente de firma de préstamos y servicio de apostilla para todo el Condado de El Paso, Texas. Abierto las 24 horas, los 7 días, con cita; visitas el mismo día, en español e inglés. Notarización en línea disponible.',
   address: { '@type': 'PostalAddress', streetAddress: SITE.address.street, addressLocality: SITE.address.city, addressRegion: SITE.address.state, postalCode: SITE.address.zip, addressCountry: 'US' },
   geo: { '@type': 'GeoCoordinates', latitude: SITE.geo.lat, longitude: SITE.geo.lng },
   areaServed: [
@@ -107,6 +107,27 @@ const website = {
     <script type="application/ld+json" set:html={JSON.stringify(org)} />
     <script type="application/ld+json" set:html={JSON.stringify(website)} />
     {jsonLd.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+    {SITE.ga4Id && (
+      <script is:inline define:vars={{ gaId: SITE.ga4Id, liveHost: new URL(SITE.url).hostname }}>
+        // Google Analytics 4 — live domain only (keeps the workers.dev preview and local builds out of the numbers).
+        if (location.hostname === liveHost) {
+          var s = document.createElement('script'); s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId; document.head.appendChild(s);
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { dataLayer.push(arguments); };
+          gtag('js', new Date()); gtag('config', gaId);
+          // Count taps on call / text / email links anywhere on the page.
+          document.addEventListener('click', function (e) {
+            var a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return;
+            var h = a.getAttribute('href') || '';
+            var ev = h.indexOf('tel:') === 0 ? 'call_click' : h.indexOf('sms:') === 0 ? 'text_click' : h.indexOf('mailto:') === 0 ? 'email_click' : '';
+            if (!ev) return;
+            var where = a.closest('.mobile-bar') ? 'mobile_bar' : a.closest('.topbar, .header') ? 'header' : a.closest('.footer') ? 'footer' : a.closest('.hero') ? 'hero' : 'body';
+            gtag('event', ev, { link_location: where, page_lang: document.documentElement.lang, transport_type: 'beacon' });
+          }, true);
+        }
+      </script>
+    )}
   </head>
   <body>
     <Header lang={lang} altPath={altPath} />

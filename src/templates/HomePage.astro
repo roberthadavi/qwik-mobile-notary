@@ -4,6 +4,7 @@ import HubCard from '../components/HubCard.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import CtaMid from '../components/CtaMid.astro';
+import ReviewsBand from '../components/ReviewsBand.astro';
 import { NOTARY_HUBS, OTHER_HUBS, findHub, hubPath, servicePath, type Lang } from '../data/catalog';
 import { SITE, PATHS, t } from '../data/site';
 import { HOME } from '../data/pages';
@@ -42,6 +43,21 @@ const faqLd = {
   <section class="stats">
     <div class="container">
       {HOME.stats.map((s) => <div class="stat"><b>{s.b}</b><span>{s.s[lang]}</span></div>)}
+    </div>
+  </section>
+  <ReviewsBand lang={lang} />
+
+  <section class="section bg-white" id="apostille">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">{t('apostilleBandEyebrow', lang)}</div>
+        <h2><a href={hubPath(apostille, lang)} style="color:inherit;text-decoration:none">{t('apostilleBandHeading', lang)}</a></h2>
+        <p>{t('apostilleBandBody', lang)}</p>
+      </div>
+      <div class="pills">
+        {apostille.services.map((s) => <span><a href={servicePath(s, lang)} style="text-decoration:none">{s.name[lang]}</a></span>)}
+        <span><a href={hubPath(apostille, lang)} style="text-decoration:none">{t('apostilleAll', lang)} →</a></span>
+      </div>
     </div>
   </section>
 

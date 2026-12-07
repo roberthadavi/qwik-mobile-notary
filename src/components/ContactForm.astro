@@ -45,12 +45,14 @@ const { lang, preset } = Astro.props;
           // Email delivery not configured yet — hand the request to the notary by text message instead.
           const body = [`${fd.get('matter') || ''}`, `${fd.get('name') || ''}`, `${fd.get('message') || ''}`].filter(Boolean).join(' — ');
           status.textContent = status.dataset.sms!; status.className = 'status ok';
+          (window as any).gtag?.('event', 'generate_lead', { method: 'form_to_text', page_lang: document.documentElement.lang });
           window.location.href = `sms:${form.dataset.sms}?&body=${encodeURIComponent(body.slice(0, 400))}`;
           return;
         }
         throw new Error(String(res.status));
       }
       status.textContent = status.dataset.ok!; status.className = 'status ok';
+      (window as any).gtag?.('event', 'generate_lead', { method: 'form', page_lang: document.documentElement.lang });
       form.reset();
     } catch {
       status.textContent = status.dataset.err!; status.className = 'status err';

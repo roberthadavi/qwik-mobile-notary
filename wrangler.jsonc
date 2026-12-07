@@ -14,8 +14,7 @@
     "run_worker_first": true
   },
   "observability": { "enabled": true },
-  "vars": {
-    // Pre-launch: send leads to David; remove at cutover so the default (qwikmobilenotary@gmail.com) applies.
-    "LEAD_TO_EMAIL": "david@trafficfirm.org"
-  }
+  // No LEAD_TO_EMAIL var: contact-form leads go to the Worker's default, qwikmobilenotary@gmail.com
+  // (the pre-launch override to david@trafficfirm.org was removed 2026-12-07 at David's request).
+  "vars": {}
 }

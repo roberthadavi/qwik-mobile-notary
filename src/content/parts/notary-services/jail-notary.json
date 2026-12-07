@@ -166,7 +166,7 @@
   ],
   "related": ["power-of-attorney", "vehicle-title-transfer", "24-hour-notary"],
   "outbound": [
-    { "label": { "en": "El Paso County Sheriff's Office — detention facilities", "es": "Oficina del Sheriff del Condado de El Paso — centros de detención" }, "url": "https://www.epcounty.com/sheriff/" },
+    { "label": { "en": "El Paso County Sheriff's Office — detention facilities", "es": "Oficina del Sheriff del Condado de El Paso — centros de detención" }, "url": "https://www.epcounty.com/163/Sheriffs-Office" },
     { "label": { "en": "Tex. Estates Code ch. 752 — statutory durable power of attorney", "es": "Texas Estates Code, capítulo 752 — carta poder duradera estatutaria" }, "url": "https://statutes.capitol.texas.gov/Docs/ES/htm/ES.752.htm" },
     { "label": { "en": "TxDMV forms — VTR-271 and Form 130-U", "es": "Formularios del TxDMV — VTR-271 y 130-U" }, "url": "https://www.txdmv.gov/forms" }
   ]

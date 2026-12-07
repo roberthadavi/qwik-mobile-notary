@@ -1,5 +1,5 @@
 ---
-import { NOTARY_HUBS, OTHER_HUBS, hubPath, type Lang } from '../data/catalog';
+import { NOTARY_HUBS, OTHER_HUBS, hubPath, findHub, type Lang } from '../data/catalog';
 import { SITE, PATHS, t } from '../data/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -23,6 +23,7 @@ const alt: Lang = lang === 'en' ? 'es' : 'en';
       <h4>&nbsp;</h4>
       <ul>{NOTARY_HUBS.slice(half).map((h) => <li><a href={hubPath(h, lang)}>{h.name[lang]}</a></li>)}
         {OTHER_HUBS.map((h) => <li><a href={hubPath(h, lang)}>{h.name[lang]}</a></li>)}
+        <li><a href={hubPath(findHub('apostille'), lang)}>{t('apostilleAll', lang)}</a></li>
         <li><a href={PATHS.services[lang]}>{t('allServices', lang)} →</a></li>
       </ul>
     </div>

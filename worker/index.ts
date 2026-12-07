@@ -100,11 +100,20 @@ export default {
     // Keep the workers.dev preview out of search results (the real domain is the canonical host), and keep the
     // unlisted /photos*/ staff galleries — pages and image files — out of web and image search on every host.
     const unlisted = /^\/photos\d*(\/|$)/.test(url.pathname); // /photos/, /photos2/, … (pages and image files)
+    const h = new Headers(res.headers);
     if (url.hostname.endsWith('.workers.dev') || unlisted) {
-      const h = new Headers(res.headers);
       h.set('X-Robots-Tag', unlisted ? 'noindex, nofollow, noimageindex' : 'noindex, nofollow');
-      return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
     }
-    return res;
+    // The assets binding serves HTML as bare "text/html"; say UTF-8 so crawlers that ignore <meta charset> read accents correctly.
+    const ct = h.get('Content-Type') || '';
+    if (/^text\/html\b/i.test(ct) && !/charset=/i.test(ct)) h.set('Content-Type', 'text/html; charset=utf-8');
+    // Baseline security headers (2026-12-07 audit). HSTS without includeSubDomains/preload on purpose.
+    if (url.hostname === CANONICAL_HOST) h.set('Strict-Transport-Security', 'max-age=31536000');
+    // Astro's /_astro/ files carry a content hash in the name, so they can be cached for a year.
+    if (url.pathname.startsWith('/_astro/') && res.status === 200) h.set('Cache-Control', 'public, max-age=31536000, immutable');
+    h.set('X-Content-Type-Options', 'nosniff');
+    h.set('X-Frame-Options', 'SAMEORIGIN');
+    h.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+    return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
   },
 };

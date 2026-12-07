@@ -15,7 +15,7 @@ const mapQ = encodeURIComponent('El Paso County, Texas');
 ---
 <Base lang={lang} title={SERVICE_AREA.title[lang]} description={SERVICE_AREA.metaDescription[lang]} path={PATHS.serviceArea[lang]} altPath={PATHS.serviceArea[alt]} jsonLd={[crumbs]}>
   <section class="hero hero-inner on-dark">
-    <div class="hero-bg"><img src="/images/franklin-mountains-el-paso.webp" alt="" width="1200" height="1500" /></div>
+    <div class="hero-bg"><img src="/images/franklin-mountains-el-paso.webp" alt={t('heroAlt', lang)} width="1200" height="1500" /></div>
     <div class="container">
       <div class="hero-copy">
         <nav class="crumbs" aria-label={t('breadcrumbAria', lang)}><ol><li><a href={PATHS.home[lang]}>{t('home', lang)}</a></li><li aria-current="page">{t('serviceArea', lang)}</li></ol></nav>
